@@ -8,26 +8,28 @@ Config.now_if_args(function()
     })
 
     require("nvim-autopairs").setup()
-    require("nvim-treesitter").setup({
-        ensure_installed = {
-            "c",
-            "lua",
-            "vim",
-            "vimdoc",
-            "query",
-            "javascript",
-            "typescript",
-            "bash",
-            "php",
-            "glsl",
-        },
-        sync_install = false,
-        auto_install = true,
-        highlight = {
-            enable = true,
-            additional_vim_regex_highlighting = false,
-        },
-        indent = { enable = true },
+    require("nvim-treesitter").install({
+        "c",
+        "lua",
+        "vim",
+        "vimdoc",
+        "query",
+        "javascript",
+        "typescript",
+        "tsx",
+        "html",
+        "css",
+        "scss",
+        "svelte",
+        "bash",
+        "php",
+        "glsl",
+    })
+
+    vim.api.nvim_create_autocmd("FileType", {
+        callback = function()
+            pcall(vim.treesitter.start)
+        end,
     })
 end)
 
@@ -38,6 +40,8 @@ Config.later(function()
 
     require("conform").setup({
         formatters_by_ft = {
+            svelte = { "biome" },
+            swift = { "swift_toolchain_format" },
             php = { "phpcbf" },
             scss = { "prettier" },
             sass = { "prettier" },
@@ -50,6 +54,11 @@ Config.later(function()
             jsonc = { "biome" },
         },
         formatters = {
+            swift_toolchain_format = {
+                command = "swift",
+                args = { "format", "format", "--assume-filename", "$FILENAME" },
+                stdin = true,
+            },
             phpcbf = {
                 command = "phpcbf",
                 args = {
