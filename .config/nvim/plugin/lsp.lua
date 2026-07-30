@@ -24,6 +24,9 @@ Config.now_if_args(function()
         capabilities = capabilities,
     })
 
+    vim.lsp.enable("lua_ls")
+    vim.lsp.enable("sourcekit")
+
     local cmp_select = { behavior = cmp.SelectBehavior.Select }
 
     cmp.setup({
