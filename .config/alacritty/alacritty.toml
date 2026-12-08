@@ -4,8 +4,9 @@ import = [
 ]
 
 [font]
-normal = { family = "JetbrainsMono Nerd Font", style = "ExtraLight" }
+normal = { family = "IntoneMono Nerd Font", style = "Regular"}
 size = 16
+offset.y = 4
 
 [keyboard]
 bindings = [
